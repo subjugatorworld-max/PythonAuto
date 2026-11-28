@@ -1,4 +1,5 @@
 import pytest
+
 try:
     from lesson_08.yougile_api import YouGileProjectApi
 except ModuleNotFoundError:
@@ -45,6 +46,8 @@ def test_create_project_negative_empty_title(api):
     response = api.create_project(payload)
 
     assert response.status_code == 400
+    body = response.json()
+    assert "message" in body and len(body["message"]) > 0
 
 
 # --- 2. Тесты для [GET] /api-v2/projects/{id} ---
@@ -64,6 +67,8 @@ def test_get_project_negative_not_found(api):
     response = api.get_project(non_existent_id)
 
     assert response.status_code == 404
+    body = response.json()
+    assert "message" in body and len(body["message"]) > 0
 
 
 # --- 3. Тесты для [PUT] /api-v2/projects/{id} ---
@@ -86,3 +91,5 @@ def test_update_project_negative_invalid_id(api):
     response = api.update_project(invalid_id, {"title": "New Name"})
 
     assert response.status_code == 404
+    body = response.json()
+    assert "message" in body and len(body["message"]) > 0
